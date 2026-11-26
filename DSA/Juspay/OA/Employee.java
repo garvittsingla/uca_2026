@@ -1,5 +1,33 @@
 import java.util.*;
 
+// *
+// ===========================================================
+// QUESTION: CORPORATE RESTRUCTURING
+// 
+// There are N employees in a company, numbered from 1 to N.
+// 
+// For each employee i (1-indexed), you are given arr[i-1] = {P[i], C[i]}:
+//   - P[i] = direct supervisor of employee i (-1 if CEO/root)
+//   - C[i] = compliance status:
+//            0 -> COMPLIANT     (Good — NEVER removed, blocks their boss)
+//            1 -> NON-COMPLIANT (Bad  — CAN be removed)
+// 
+// Rules:
+// 1. A NON-COMPLIANT (1) employee can be removed ONLY if they
+//    have ZERO COMPLIANT (0) direct subordinates.
+// 2. If multiple employees can be removed at the same time,
+//    always remove the one with the SMALLEST ID first.
+// 3. When employee x is removed, all of x's direct subordinates
+//    become direct subordinates of x's supervisor (P[x]).
+// 4. COMPLIANT (0) employees are NEVER removed.
+// 5. Repeat until no more employees can be removed.
+// 
+// Return a vector containing the IDs of removed employees
+// in the exact order they are removed. Return {} if none.
+// ===========================================================
+// 
+// 
+
 public class Employee {
 
     public static List<Integer> solve(int n, int[][] arr) {
